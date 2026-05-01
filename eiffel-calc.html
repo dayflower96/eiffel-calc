@@ -6,34 +6,37 @@
 <title>에펠 & 유람선 옵션 정산</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; background: #f5f5f5; color: #1a1a1a; padding: 24px 16px; }
-  .wrap { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; padding: 28px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
-  h1 { font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 24px; color: #1a1a1a; }
-  .section-label { font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 20px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e0e0e0; }
-  .row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid #f0f0f0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; background: #f5f5f5; color: #1a1a1a; padding: 16px 12px; }
+  .wrap { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; padding: 24px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  h1 { font-size: 17px; font-weight: 600; text-align: center; margin-bottom: 20px; color: #1a1a1a; }
+  .section-label { font-size: 15px; font-weight: 600; color: #1a1a1a; margin: 20px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e0e0e0; }
+  .row { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 0.5px solid #f0f0f0; }
   .row:last-child { border-bottom: none; }
-  .row-label { flex: 1; font-size: 14px; color: #333; }
-  .row-price { width: 80px; font-size: 12px; color: #999; text-align: right; }
-  .row-count input { width: 56px; text-align: center; font-size: 14px; padding: 4px 6px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; }
-  .row-sub { width: 90px; font-size: 14px; font-weight: 500; text-align: right; color: #1a1a1a; }
-  .extra-row { flex-wrap: wrap; gap: 6px; }
-  .extra-row .row-label { flex: none; width: auto; min-width: 70px; }
-  .extra-reason { flex: 1; min-width: 100px; }
-  .extra-reason input { width: 100%; font-size: 13px; padding: 4px 8px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; }
+  .row-label { flex: 1; font-size: 13px; color: #333; word-break: keep-all; line-height: 1.4; }
+  .row-price { width: 68px; font-size: 12px; color: #999; text-align: right; flex-shrink: 0; }
+  .row-count { flex-shrink: 0; }
+  .row-count input { width: 52px; text-align: center; font-size: 14px; padding: 5px 4px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; }
+  .row-sub { width: 72px; font-size: 13px; font-weight: 500; text-align: right; color: #1a1a1a; flex-shrink: 0; }
+  .extra-row { flex-wrap: nowrap; align-items: center; }
+  .extra-reason { flex: 1; min-width: 0; }
+  .extra-reason input { width: 100%; font-size: 13px; padding: 5px 8px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; }
   .extra-reason input::placeholder { color: #aaa; }
-  .extra-amount input { width: 56px; text-align: center; font-size: 14px; padding: 4px 6px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; }
+  .extra-amount { flex-shrink: 0; }
+  .extra-amount input { width: 52px; text-align: center; font-size: 14px; padding: 5px 4px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; }
   .summary { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .sum-card { background: #f7f7f7; border-radius: 10px; padding: 14px 16px; }
+  .sum-card { background: #f7f7f7; border-radius: 10px; padding: 12px 14px; }
   .sum-card.red { background: #fff0f0; }
   .sum-card.blue { background: #f0f5ff; grid-column: 1 / -1; }
-  .sum-label { font-size: 12px; color: #888; margin-bottom: 4px; }
-  .sum-value { font-size: 22px; font-weight: 600; color: #1a1a1a; }
+  .sum-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+  .sum-value { font-size: 20px; font-weight: 600; color: #1a1a1a; }
   .sum-card.red .sum-value { color: #c0392b; }
   .sum-card.blue .sum-value { color: #1a56db; }
+  .save-btn { display: block; width: 100%; margin-top: 20px; padding: 14px; background: #1a1a1a; color: white; font-size: 15px; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; }
+  .save-btn:active { opacity: 0.8; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="capture">
   <h1>⭐ 에펠 & 유람선 옵션 정산</h1>
 
   <div class="section-label">⭐ 매출</div>
@@ -55,9 +58,9 @@
   <div class="row"><span class="row-label">인두세 (1개 참여)</span><span class="row-price">10,00 €</span><div class="row-count"><input type="number" min="0" value="0" id="e11"></div><span class="row-sub" id="es11">0,00 €</span></div>
   <div class="row"><span class="row-label">유람선 미참여자 호텔 복귀 밴</span><span class="row-price">200,00 €</span><div class="row-count"><input type="number" min="0" value="0" id="e12"></div><span class="row-sub" id="es12">0,00 €</span></div>
   <div class="row extra-row">
-    <span class="row-label">기타 지출</span>
+    <span class="row-label" style="flex-shrink:0; width:60px;">기타 지출</span>
     <div class="extra-reason"><input type="text" placeholder="사유" id="extra-reason"></div>
-    <div class="extra-amount"><input type="number" min="0" step="0.01" placeholder="0" id="extra"></div>
+    <div class="extra-amount" style="margin-left:6px;"><input type="number" min="0" step="0.01" placeholder="0" id="extra"></div>
     <span class="row-sub" id="es-extra">0,00 €</span>
   </div>
 
@@ -69,24 +72,20 @@
     <div class="sum-card blue"><div class="sum-label">전달해 주실 금액 (매출 − 선생님 몫)</div><div class="sum-value" id="transfer">0,00 €</div></div>
   </div>
 </div>
+
+<div style="max-width:600px; margin: 0 auto;">
+  <button class="save-btn" onclick="saveImage()">📸 이미지로 저장</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const rev = [{id:'r1',price:110},{id:'r2',price:105},{id:'r3',price:60}];
 const exp = [{id:'e1',price:23.5},{id:'e2',price:23.5},{id:'e3',price:11.8},{id:'e4',price:6},{id:'e5',price:10},{id:'e6',price:300},{id:'e7',price:400},{id:'e8',price:20},{id:'e9',price:40},{id:'e10',price:20},{id:'e11',price:10},{id:'e12',price:200}];
-
 function fmt(n){ return n.toFixed(2).replace('.',',') + ' €'; }
-
 function calc(){
   let tR=0, tE=0;
-  rev.forEach((item,i)=>{
-    const q=parseFloat(document.getElementById(item.id).value)||0;
-    const s=q*item.price; tR+=s;
-    document.getElementById('s'+(i+1)).textContent=fmt(s);
-  });
-  exp.forEach((item,i)=>{
-    const q=parseFloat(document.getElementById(item.id).value)||0;
-    const s=q*item.price; tE+=s;
-    document.getElementById('es'+(i+1)).textContent=fmt(s);
-  });
+  rev.forEach((item,i)=>{ const q=parseFloat(document.getElementById(item.id).value)||0; const s=q*item.price; tR+=s; document.getElementById('s'+(i+1)).textContent=fmt(s); });
+  exp.forEach((item,i)=>{ const q=parseFloat(document.getElementById(item.id).value)||0; const s=q*item.price; tE+=s; document.getElementById('es'+(i+1)).textContent=fmt(s); });
   const extra=parseFloat(document.getElementById('extra').value)||0;
   tE+=extra;
   document.getElementById('es-extra').textContent=fmt(extra);
@@ -97,15 +96,30 @@ function calc(){
   document.getElementById('teacher-share').textContent=fmt(share);
   document.getElementById('transfer').textContent=fmt(transfer);
 }
-
-// 모바일 호환: input, change, keyup 모두 감지
 document.querySelectorAll('input[type="number"]').forEach(function(el){
   el.addEventListener('input', calc);
   el.addEventListener('change', calc);
   el.addEventListener('keyup', calc);
 });
-
 calc();
+
+function saveImage() {
+  const btn = document.querySelector('.save-btn');
+  btn.textContent = '저장 중...';
+  btn.disabled = true;
+  html2canvas(document.getElementById('capture'), {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#f5f5f5'
+  }).then(function(canvas) {
+    const link = document.createElement('a');
+    link.download = '에펠_유람선_정산.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = '📸 이미지로 저장';
+    btn.disabled = false;
+  });
+}
 </script>
 </body>
 </html>
